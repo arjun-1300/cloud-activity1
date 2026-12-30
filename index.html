@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cloud App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --bg:#f2d640; --card:#fff; --ink:#161616; --band:#d62f2f; --band-text:#fff; }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme: dark; --bg:#2a2a30; --card:#f4f4f4; --ink:#161616; --band:#c22626; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font-family: Nunito, system-ui, sans-serif; background: var(--bg); color: var(--ink); text-align: center;
+    }
+    main {
+      width: 100%; max-width: 460px; background: var(--card); border-radius: 24px; overflow: hidden;
+      border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); transform: rotate(-1.5deg);
+    }
+    h1 { margin: 0; padding: 28px 20px; background: var(--band); color: var(--band-text); font-size: 1.8rem; font-weight: 900; }
+    form { padding: 32px 28px 8px; }
+    label { display: block; margin-bottom: 8px; font-weight: 700; }
+    input, button { font: inherit; width: 100%; padding: 12px; border-radius: 10px; }
+    input {
+      border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink);
+      font-size: 1.8rem; text-align: center; margin-bottom: 20px;
+    }
+    button { border: 3px solid var(--ink); background: var(--ink); color: var(--card); font-weight: 700; cursor: pointer; }
+    button:hover { background: var(--band); }
+    input:focus-visible, button:focus-visible { outline: 3px solid var(--band); outline-offset: 3px; }
+    #greeting { min-height: 1.3em; margin: 16px 20px 28px; font-size: 2.2rem; font-weight: 900; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Welcome to My Cloud App</h1>
+
+    <form id="nameForm">
+      <label for="name">Enter your name</label>
+      <div class="row">
+        <input type="text" id="name" placeholder="Your name" required>
+        <button type="submit">Say hello</button>
+      </div>
+    </form>
+
+    <p id="greeting" aria-live="polite"></p>
+  </main>
+
+  <script>
+    document.getElementById('nameForm').addEventListener('submit', function (event) {
+      event.preventDefault(); // stop the page from reloading
+      const name = document.getElementById('name').value.trim();
+      // textContent (not innerHTML) keeps the input safe from HTML injection
+      document.getElementById('greeting').textContent = 'Hello, ' + name + '!';
+    });
+  </script>
+</body>
+</html>
